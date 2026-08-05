@@ -8,7 +8,8 @@ import { auth } from "@clerk/nextjs/server";
 async function VoicePage() {
   const { has } = await auth();
 
-  const hasProPlan = has({ plan: "ai_basic" }) || has({ plan: "ai_pro" });
+  // Temporarily bypass billing requirement for development
+  const hasProPlan = true; // has({ plan: "ai_basic" }) || has({ plan: "ai_pro" });
 
   if (!hasProPlan) return <ProPlanRequired />;
 
